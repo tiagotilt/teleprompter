@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101110">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tilt">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="referrer" content="no-referrer">
+<title>Tiago Tilt · Teleprompter</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="desk">
+<header>
+ <div class="brand"><strong>Tiago<span>Tilt</span></strong><b>Teleprompter</b></div>
+ <nav><small id="offline">Verificando…</small>
+ <button id="help" class="icon" aria-label="Como usar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 .01 0M9 9a3 3 0 1 1 4 3q-1 .4-1 2M12 17h.01"/></svg></button>
+ <button id="remote" aria-label="Controle pelo celular"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q1 0 1 2v16q0 2-1 2H7q-1 0-1-2V4q0-2 1-2zM11 18h2"/></svg><span>Controle</span><i id="led"></i></button>
+ <button id="library" aria-label="Biblioteca de roteiros"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7l2 2h9v13H3z M3 10h18"/></svg><span>Roteiros</span></button></nav>
+</header>
+<main>
+ <section class="editor">
+  <div class="row"><small id="saved">Salvo no aparelho</small><div class="row">
+   <button class="plain" id="import"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M4 14v6h16v-6"/></svg>Importar TXT</button><input id="file" hidden type="file" accept=".txt,text/plain">
+   <button class="plain" id="new"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Novo</button></div></div>
+  <div class="sheet"><input id="title" placeholder="Título do roteiro" maxlength="95" aria-label="Título do roteiro" autocomplete="off">
+   <textarea id="script" placeholder="Cole ou escreva seu roteiro aqui…" aria-label="Texto do roteiro" spellcheck="true"></textarea>
+  </div>
+  <footer><div class="row"><button class="plain" id="pauseTag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14M17 5v14"/></svg>Pausa 2s</button><button class="plain" id="bright"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8 8H6v-6zM4 20l3-3M14 20h7"/></svg>Destaque</button></div>
+  <button class="plain" id="export" aria-label="Exportar TXT"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg><span>Exportar</span></button></footer>
+ </section>
+ <aside>
+  <div class="row setTitle"><h2>Leitura</h2><button id="reset" class="plain">Restaurar</button></div>
+  <div class="controls">
+   <div class="sliders">
+   <label for="speed">Velocidade <output id="wpm"></output></label><input id="speed" type="range" min="45" max="250" step="5">
+   <label for="size">Tamanho da letra <output id="px"></output></label><input id="size" type="range" min="26" max="98" step="2">
+   <label for="margin">Margens laterais <output id="pct"></output></label><input id="margin" type="range" min="2" max="28">
+   </div>
+   <div class="opts">
+    <div class="row"><label for="delay">Contagem</label><select id="delay"><option value="0">Sem</option><option value="3">3 s</option><option value="5">5 s</option><option value="10">10 s</option></select></div>
+    <label class="row" for="flip"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M8 6L2 18h6zM16 6l6 12h-6z"/></svg>Espelhar texto</span><input type="checkbox" id="flip"><i></i></label>
+    <label class="row" for="guide"><span>Linha de leitura</span><input type="checkbox" id="guide"><i></i></label>
+   </div>
+  </div>
+  <div class="startBox">
+    <div class="row metrics"><span id="words"></span><span title="Duração estimada"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 .01 0M12 6v6l4 2"/></svg> <b id="estimate"></b></span></div>
+    <button id="start" class="go"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l15 9-15 9z"/></svg>Iniciar leitura</button>
+  </div>
+ </aside>
+</main>
+</div>
+<section hidden id="reader" aria-label="Leitura">
+ <div id="glass"><div id="scroll"></div></div>
+ <div id="mask"></div><div id="line"></div>
+ <div id="touch"></div>
+ <div class="hud" id="topbar"><button data-act="exit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Editar</button><span id="readstatus"></span><button data-act="mirror" aria-label="Espelhar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M8 6L2 18h6zM16 6l6 12h-6z"/></svg></button></div>
+ <div id="count" hidden></div>
+ <div class="hud" id="bar">
+  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Posição no roteiro">
+  <div class="row"><button data-act="home" aria-label="Voltar ao início"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M4 10a9 9 0 1 1 1 7"/></svg></button>
+  <button data-act="prev">−5s</button><button class="go" id="toggle" data-act="toggle" aria-label="Reproduzir ou pausar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l15 9-15 9z"/></svg></button><button data-act="next">+5s</button>
+  <div class="rate"><button data-act="less" aria-label="Mais devagar">−</button><b id="rSpeed"></b><button data-act="more" aria-label="Mais rápido">+</button></div>
+  <span id="time"></span></div>
+ </div>
+</section>
+<section id="hand" hidden>
+ <div class="brand"><strong>Tiago<span>Tilt</span></strong><b>Controle</b></div>
+ <p id="sync" role="status">Conectando…</p><h1 id="handstate">Aguardando iPad</h1>
+ <button class="go" id="action" data-act="toggle">Iniciar leitura</button>
+ <div class="pair"><button data-act="prev">−5 s</button><button data-act="next">+5 s</button></div>
+ <div class="pair"><button data-act="less">− Velocidade</button><button data-act="more">+ Velocidade</button></div>
+ <div class="pair"><button data-act="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M4 10a9 9 0 1 1 1 7"/></svg>Início</button><button data-act="exit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Editor</button></div>
+ <small id="handInfo"></small>
+</section>
+<div id="modal" hidden>
+ <div role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="row"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="Fechar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div>
+ <div id="list" hidden></div>
+ <div id="link" hidden>
+  <p>Para controlar pelo celular, os dois aparelhos precisam de internet. O serviço público EMQX transmite comandos e estado de leitura criptografados. O roteiro fica neste aparelho.</p>
+  <button id="join" class="go">Gerar QR de controle</button>
+  <div id="pairBox" hidden><canvas id="qr"></canvas>
+   <p id="net" role="status"></p><p>Aponte a câmera do celular para o QR e abra o link. Quem tiver o link poderá controlar esta sessão.</p>
+   <input type="text" id="pairURL" aria-label="Link privado do controle" readonly>
+   <button id="disconnect">Encerrar controle</button>
+  </div>
+ </div>
+ <div id="tips" hidden>
+ <h3>Antes de gravar</h3>
+ <p>No Safari, toque em Compartilhar → Adicionar à Tela de Início. Abra o ícone com internet, aguarde “Disponível offline” e teste reabrindo em modo avião. Use o ícone também para editar seus roteiros.</p>
+ <p>O texto fica só neste navegador. Exporte uma cópia em TXT antes de limpar os dados. Na leitura, toque na tela para pausar ou continuar e arraste para mudar de trecho.</p>
+ <h3>Leitura no vidro</h3><p>Ative “Espelhar texto” só para ler o reflexo. Use **duplos asteriscos** para destacar e [pausa] para segurar a rolagem por dois segundos. A duração é aproximada.</p>
+ <h3>Atalhos</h3><p>Com teclado Bluetooth, use espaço para pausar, ↑ e ↓ para a velocidade, ← e → para voltar ou avançar e Esc para editar. No iOS antigo, confira o bloqueio automático e restaure seu ajuste após a gravação.</p>
+ </div>
+ </div>
+</div>
+<div id="notice" role="status" hidden></div>
+<script src="qr.js"></script>
+<script src="controle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
